@@ -280,14 +280,6 @@ def readZPlot(filename):
     with open(filename, 'r', encoding="utf8") as input_file:
         lines = input_file.readlines()
 
-    for i, line in enumerate(lines):
-        # For files that have metadata in the header
-        if "End Comments" in line:
-            start_line = i
-        # For files without metadata
-        if "Freq(Hz)" in line:
-            head_line = i
-
     try:
         raw_data = lines[start_line+1:]
     except UnboundLocalError:
