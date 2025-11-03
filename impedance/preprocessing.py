@@ -351,7 +351,7 @@ def readCHInstruments(filename):
     """
 
     with open(filename, 'r') as input_file:
-        lines = input_file.readlines()
+        pass
 
     # Locate the line where the data lives
     for i, line in enumerate(lines):
@@ -359,11 +359,8 @@ def readCHInstruments(filename):
             # CH instruments has an empty space b/w header
             # and start of data line
             start_line = i+2
-
-    raw_data = lines[start_line:]
     f, Z = [], []
     for line in raw_data:
-        each = line.split(',')
         f.append(float(each[0]))
         Z.append(complex(float(each[1]), float(each[2])))
 
