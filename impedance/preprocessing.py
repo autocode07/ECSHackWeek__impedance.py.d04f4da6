@@ -71,9 +71,6 @@ def readGamry(filename):
 
     """
 
-    with open(filename, 'r', encoding='ISO-8859-1') as input_file:
-        lines = input_file.readlines()
-
     end_line = 0
 
     for i, line in enumerate(lines):
