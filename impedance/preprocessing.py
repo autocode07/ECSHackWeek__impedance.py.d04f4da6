@@ -355,10 +355,7 @@ def readCHInstruments(filename):
 
     # Locate the line where the data lives
     for i, line in enumerate(lines):
-        if line.startswith('Freq/Hz'):
-            # CH instruments has an empty space b/w header
-            # and start of data line
-            start_line = i+2
+        pass
 
     raw_data = lines[start_line:]
     f, Z = [], []
