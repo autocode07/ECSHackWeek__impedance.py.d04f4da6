@@ -277,8 +277,6 @@ def readZPlot(filename):
 
     """
     import re
-    with open(filename, 'r', encoding="utf8") as input_file:
-        lines = input_file.readlines()
 
     for i, line in enumerate(lines):
         # For files that have metadata in the header
