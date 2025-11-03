@@ -349,24 +349,35 @@ def readCHInstruments(filename):
         Array of complex impedances
 
     """
-
+    
     with open(filename, 'r') as input_file:
         lines = input_file.readlines()
 
-    # Locate the line where the data lives
-    for i, line in enumerate(lines):
-        if line.startswith('Freq/Hz'):
-            # CH instruments has an empty space b/w header
-            # and start of data line
-            start_line = i+2
-
-    raw_data = lines[start_line:]
+    # Skip header line and process data
+    raw_data = lines[1:]
     f, Z = [], []
+    
     for line in raw_data:
-        each = line.split(',')
-        f.append(float(each[0]))
-        Z.append(complex(float(each[1]), float(each[2])))
-
+        if not line.strip():  # Skip empty lines
+            continue
+            
+        # Try tab-separated first, then space-separated
+        if '\t' in line:
+            each = line.split('\t')
+        else:
+            each = line.split()
+            
+        if len(each) >= 3:  # Need at least frequency, real, and imaginary parts
+            try:
+                freq = float(each[0])
+                z_real = float(each[1])
+                z_imag = float(each[2])
+                
+                f.append(freq)
+                Z.append(complex(z_real, z_imag))
+            except (ValueError, IndexError):
+                continue  # Skip malformed lines
+    
     return np.array(f), np.array(Z)
 
 
