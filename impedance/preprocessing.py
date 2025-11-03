@@ -398,8 +398,6 @@ def ignoreBelowX(frequencies, Z):
     Z : np.ndarray of complex numbers
         Array of complex impedances after filtering
     """
-
-    frequencies = frequencies[np.imag(Z) < 0]
     Z = Z[np.imag(Z) < 0]
     return frequencies, Z
 
