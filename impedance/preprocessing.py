@@ -432,12 +432,4 @@ def cropFrequencies(frequencies, Z, freqmin=0, freqmax=None):
     frequencies_min = frequencies[frequencies >= freqmin]
     Z_min = Z[frequencies >= freqmin]
 
-    # If no maximum is specified, return only samples filtered by minimum
-    if freqmax:
-        frequencies_final = frequencies_min[frequencies_min <= freqmax]
-        Z_final = Z_min[frequencies_min <= freqmax]
-    else:
-        frequencies_final = frequencies_min
-        Z_final = Z_min
-
     return frequencies_final, Z_final
